@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111115">
+<meta name="referrer" content="no-referrer">
+<title>Frekans · Sesli ve görüntülü görüşme</title>
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./logo.svg" width="38" height="38" alt="">Frekans</div>
+  <nav>
+    <button id="helpBtn" class="plain" aria-label="Nasıl çalışır?"><i data-i="CircleHelp"></i><span>Nasıl çalışır?</span></button>
+    <button id="settingsBtn" class="outline" aria-label="Ayarlar"><i data-i="Settings"></i><span>Ayarlar</span></button>
+  </nav>
+</header>
+<main id="lobby">
+  <section class="preview">
+    <div class="tile" id="local">
+      <video muted autoplay playsinline hidden></video>
+      <button id="avatar" class="avatar" aria-label="Avatar seç" title="Avatar seç"><span></span><b><i data-i="Pencil"></i></b></button>
+      <div class="previewTag glass"><em></em>Önizleme</div>
+      <button class="expand glass" aria-label="Tam ekran"><i data-i="Maximize"></i></button>
+      <div class="nameTag"><i data-i="AudioLines"></i><span>Sen</span></div>
+      <div class="tools" id="tools">
+        <button id="mic" class="off"></button>
+        <button id="cam" class="off"></button>
+        <button id="speaker"></button>
+      </div>
+    </div>
+    <div class="previewBar">
+      <label class="noise"><i data-i="AudioLines"></i>Gürültü engelleme<input type="checkbox" role="switch" id="noise" checked></label>
+      <button class="plain" id="test"><i data-i="Headphones"></i>Ses testi</button>
+    </div>
+  </section>
+  <form id="entry">
+    <h1>Sohbete başla<span>.</span></h1>
+    <p>Yeni bir oda oluştur veya arkadaşlarına katıl.</p>
+    <label for="name">Görünen adın</label>
+    <div class="input"><i data-i="UserRound"></i><input id="name" placeholder="Adını gir" maxlength="24" autocomplete="nickname"></div>
+    <button type="button" class="primary" id="create"><i data-i="Plus"></i>Yeni oda oluştur</button>
+    <div class="or">veya</div>
+    <div class="joinRow">
+      <div class="input"><i data-i="Link2"></i><input id="code" placeholder="Oda kodu veya bağlantı" aria-label="Oda kodu veya bağlantı" autocomplete="off" spellcheck="false" maxlength="512"></div>
+      <button id="join" type="submit">Katıl<i data-i="ArrowRight"></i></button>
+    </div>
+    <div role="alert" id="notice" hidden></div>
+  </form>
+</main>
+<footer>
+  <span><i data-i="Users"></i>5 kişiye kadar</span>
+  <span><i data-i="MonitorUp"></i>Ekran paylaşımı</span>
+  <span><i data-i="LockKeyhole"></i>Şifreli bağlantı</span>
+</footer>
+<main id="room" hidden>
+  <div class="roomInfo">
+    <span id="connection" role="status"></span>
+    <span><i data-i="Users"></i><strong id="count">1 / 5</strong></span>
+    <button id="invite" class="outline"><i data-i="UserPlus"></i>Davet et</button>
+  </div>
+  <section id="grid"></section>
+  <div class="dock">
+    <button id="share" aria-label="Ekran paylaş" title="Ekran paylaş"><i data-i="MonitorUp"></i></button>
+    <button id="hangup" title="Görüşmeden ayrıl" aria-label="Görüşmeden ayrıl"><i data-i="PhoneOff"></i></button>
+  </div>
+  <button id="resume" class="primary" hidden>Sesi başlat</button>
+</main>
+<dialog id="help">
+  <h2>Nasıl çalışır?</h2>
+  <h3>1. Odanı oluştur</h3><p>Adını yazıp yeni oda oluştur. Mikrofon ve kamera kapalı başlar. İstersen sadece dinleyebilirsin.</p>
+  <h3>2. Arkadaşlarını davet et</h3><p>Davet et düğmesiyle bağlantıyı veya kodu paylaş. Bağlantıyı bilen herkes katılabilir. Odaya seninle birlikte en fazla 5 kişi girebilir.</p>
+  <h3>3. Sohbete başla</h3><p>Bilgisayarda ekran simgesinden pencere, sekme veya ekranını paylaşabilirsin. Paylaşım süresince kamera görüntünün yerini ekranın alır.</p>
+  <h3>Bağlantı ve gizlilik</h3><p>PeerJS Cloud tarayıcıları buluşturur. WebRTC görüşmeyi şifreler. Katılımcılar birbirlerinin IP adresini görebilir. Bazı ağlarda bir TURN sunucusu veriyi aktarabilir. Bağlanamazsan farklı bir ağ dene.</p>
+</dialog>
+<dialog id="settings">
+  <h2>Ses ve görüntü</h2>
+  <label for="micList">Mikrofon</label><select id="micList"></select>
+  <div class="range"><label for="gain">Mikrofon seviyesi</label><output for="gain"></output></div>
+  <input type="range" id="gain" min="0" max="150" value="100">
+  <div class="meter"><div></div></div>
+  <button class="outline wide" id="checkMic">Mikrofonu test et</button>
+  <label class="noise"><i data-i="AudioLines"></i>Gürültü engelleme<input type="checkbox" role="switch" id="noise2" checked></label>
+  <div class="range"><label for="volume">Görüşme sesi</label><output for="volume"></output></div>
+  <input type="range" id="volume" min="0" max="100" value="100">
+  <button class="outline wide" id="checkSound"><i data-i="Volume2"></i>Hoparlörü test et</button>
+  <label for="camList">Kamera</label><select id="camList"></select>
+  <label for="quality">Kamera kalitesi</label>
+  <select id="quality"><option value="360">360p · Veri tasarrufu</option><option value="480" selected>480p · Dengeli</option><option value="720">720p · Yüksek</option></select>
+  <p>Cihaz listesi izin verdiğinde güncellenir. Ayarlar anında uygulanır.</p>
+</dialog>
+<dialog id="picker"><h2>Avatar seç</h2><div id="avatars"></div></dialog>
+<dialog id="invitation">
+  <h2>Arkadaşlarını davet et</h2>
+  <p>Bağlantıyı veya oda kodunu yalnızca görüşmeye katılmasını istediğin kişilerle paylaş.</p>
+  <label for="url">Davet bağlantısı</label>
+  <div class="input"><input id="url" readonly><button data-copy="url" aria-label="Bağlantıyı kopyala"><i data-i="Copy"></i></button></div>
+  <label for="roomCode">Oda kodu</label>
+  <div class="input"><input id="roomCode" readonly><button data-copy="roomCode" aria-label="Kodu kopyala"><i data-i="Copy"></i></button></div>
+  <p id="localWarning" hidden>Bu yerel adres sadece bu bilgisayarda açılır. Başka cihazlardan katılmak için siteyi GitHub Pages’te yayımla.</p>
+</dialog>
+<template id="participant">
+  <article class="tile">
+    <video autoplay muted playsinline hidden></video>
+    <audio autoplay></audio>
+    <div class="avatar"><span></span></div>
+    <button class="expand glass" aria-label="Tam ekran"><i data-i="Maximize"></i></button>
+    <div class="nameTag"><i></i><span></span></div>
+    <label class="personal glass"><i data-i="Volume2"></i><input type="range" min="0" max="100" value="100" aria-label="Katılımcı sesi"></label>
+  </article>
+</template>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
