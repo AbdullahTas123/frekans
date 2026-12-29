@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Frekans · Sesli ve görüntülü görüşme</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./app.js?v=2"></script>
+<link rel="stylesheet" href="./style.css?v=3">
+<script defer src="./app.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -62,9 +62,29 @@
     <span><i data-i="Users"></i><strong id="count">1 / 5</strong></span>
     <button id="invite" class="outline"><i data-i="UserPlus"></i>Davet et</button>
   </div>
-  <section id="grid"></section>
+  <div id="stage">
+    <section id="grid"></section>
+    <aside id="chat" aria-labelledby="chatTitle" hidden>
+      <div class="chatHead">
+        <i data-i="MessageCircle"></i><h2 id="chatTitle">Oda sohbeti</h2>
+        <button id="closeChat" aria-label="Sohbeti kapat"><i data-i="X"></i></button>
+      </div>
+      <p class="chatHint">Mesajları o an odada olanlar görür. Ayrıldığında sohbet geçmişin silinir.</p>
+      <div id="messages" role="log" aria-label="Mesajlar" aria-live="polite" tabindex="0"></div>
+      <div id="emptyChat">
+        <i data-i="MessagesSquare"></i>
+        <strong>Henüz mesaj yok</strong>
+        <p id="emptyHint">Bir arkadaşın katıldığında mesaj gönderebilirsin.</p>
+      </div>
+      <form id="compose">
+        <textarea id="draft" aria-label="Mesaj" maxlength="1000" rows="1" placeholder="Mesaj yaz…" autocomplete="off"></textarea>
+        <button id="send" type="submit" aria-label="Gönder" title="Gönder" disabled><i data-i="Send"></i></button>
+      </form>
+    </aside>
+  </div>
   <div class="dock">
     <button id="share" aria-label="Ekran paylaş" title="Ekran paylaş"><i data-i="MonitorUp"></i></button>
+    <button id="chatBtn" aria-label="Sohbet" title="Sohbet" aria-controls="chat" aria-expanded="false"><i data-i="MessageCircle"></i><span id="unread" hidden></span></button>
     <button id="hangup" title="Görüşmeden ayrıl" aria-label="Görüşmeden ayrıl"><i data-i="PhoneOff"></i></button>
   </div>
   <button id="resume" class="primary" hidden>Sesi başlat</button>
@@ -82,7 +102,12 @@
   <div class="range"><label for="gain">Mikrofon seviyesi</label><output for="gain"></output></div>
   <input type="range" id="gain" min="0" max="150" value="100">
   <div class="meter"><div></div></div>
-  <button class="outline wide" id="checkMic">Mikrofonu test et</button>
+  <button class="outline wide" id="checkMic" aria-pressed="false" aria-describedby="listenNote">Mikrofonu test et</button>
+  <p id="listenNote">Kendi sesini duyarsın. Yankı olmaması için kulaklık kullan.</p>
+  <div id="monitorControls" hidden>
+    <div class="range"><label for="monitorVolume"><i data-i="Headphones"></i>Dinleme sesi</label><output for="monitorVolume">%35</output></div>
+    <input type="range" id="monitorVolume" min="0" max="100" value="35">
+  </div>
   <label class="noise"><i data-i="AudioLines"></i>Gürültü engelleme<input type="checkbox" role="switch" id="noise2" checked></label>
   <label for="noiseMode">Mikrofon filtresi</label>
   <select id="noiseMode" aria-describedby="filterStatus">
