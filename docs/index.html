@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Frekans · Sesli ve görüntülü görüşme</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=3">
-<script defer src="./app.js?v=3"></script>
+<link rel="stylesheet" href="./style.css?v=4">
+<script defer src="./app.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -24,6 +24,7 @@
       <video muted autoplay playsinline hidden></video>
       <button id="avatar" class="avatar" aria-label="Avatar seç" title="Avatar seç"><span></span><b><i data-i="Pencil"></i></b></button>
       <div class="previewTag glass"><em></em>Önizleme</div>
+      <button id="shareSound" class="glass displaySound" hidden><i data-i="Volume2"></i><span></span></button>
       <button class="expand glass" aria-label="Tam ekran"><i data-i="Maximize"></i></button>
       <div class="nameTag"><i data-i="AudioLines"></i><span>Sen</span></div>
       <div class="tools" id="tools">
@@ -94,6 +95,7 @@
   <h3>1. Odanı oluştur</h3><p>Adını yazıp yeni oda oluştur. Mikrofon ve kamera kapalı başlar. İstersen sadece dinleyebilirsin.</p>
   <h3>2. Arkadaşlarını davet et</h3><p>Davet et düğmesiyle bağlantıyı veya kodu paylaş. Bağlantıyı bilen herkes katılabilir. Odaya seninle birlikte en fazla 5 kişi girebilir.</p>
   <h3>3. Sohbete başla</h3><p>Bilgisayarda ekran simgesinden pencere, sekme veya ekranını paylaşabilirsin. Paylaşım süresince kamera görüntünün yerini ekranın alır.</p>
+  <h3>Video veya oyun sesi</h3><p>Video için sekmeyi, oyun için destekleniyorsa oyun penceresini seç. Tarayıcıda ses paylaşımını işaretle. Tüm ekranı sistem sesiyle paylaşırsan bildirimler ve görüşmedeki sesler de duyulabilir. Mikrofonu kapatmak ekran sesini kesmez. Ekran sesini sol üstteki düğmeden yönetebilirsin.</p>
   <h3>Bağlantı ve gizlilik</h3><p>PeerJS Cloud tarayıcıları buluşturur. WebRTC görüşmeyi şifreler. Katılımcılar birbirlerinin IP adresini görebilir. Bazı ağlarda bir TURN sunucusu veriyi aktarabilir. Bağlanamazsan farklı bir ağ dene.</p>
 </dialog>
 <dialog id="settings">
@@ -136,11 +138,13 @@
 <template id="participant">
   <article class="tile">
     <video autoplay muted playsinline hidden></video>
-    <audio autoplay></audio>
+    <audio class="voice" autoplay></audio>
+    <audio class="shared" autoplay muted></audio>
     <div class="avatar"><span></span></div>
     <button class="expand glass" aria-label="Tam ekran"><i data-i="Maximize"></i></button>
     <div class="nameTag"><i></i><span></span></div>
     <label class="personal glass"><i data-i="Volume2"></i><input type="range" min="0" max="100" value="100" aria-label="Katılımcı sesi"></label>
+    <label class="displaySound glass" hidden><i data-i="Volume2"></i>Ekran sesi<input type="range" min="0" max="100" value="80" aria-label="Ekran sesi"></label>
   </article>
 </template>
 <div id="toast" role="status" hidden></div>

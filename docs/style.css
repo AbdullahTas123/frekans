@@ -113,6 +113,7 @@ input[type=range]{width:100%;accent-color:var(--peach);margin:10px auto;cursor:p
 #checkSound:disabled{cursor:default}
 dialog .noise input{margin-left:auto}
 #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#35313e;padding:14px 20px;border:1px solid #ffffff24;border-radius:12px;text-align:center;box-shadow:0 8px 22px #09081055;font-size:14px;z-index:10;width:max-content;max-width:90%}
+.call > #toast{bottom:96px;pointer-events:none}
 dialog #toast{position:sticky;transform:none;margin:auto;bottom:2px;display:block}
 #avatars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 #avatars .avatar span{width:min(20vw,88px)}
@@ -157,6 +158,14 @@ dialog #toast{position:sticky;transform:none;margin:auto;bottom:2px;display:bloc
 .personal{bottom:12px;right:12px;padding:0 10px;gap:6px}
 .personal input{width:76px}
 .personal svg{width:16px}
+.displaySound{display:flex;align-items:center;gap:8px;position:absolute;top:16px;left:16px;max-width:calc(100% - 74px);min-height:38px;padding:4px 13px;font-size:12px;font-weight:700}
+.displaySound svg{width:17px;height:17px;color:var(--peach)}
+.displaySound input[type=range]{width:clamp(45px,15cqw,96px);margin:0}
+#shareSound[aria-pressed=true] svg{color:#83edc4}
+#shareSound:disabled{cursor:default;opacity:.92}
+@container (max-width:400px){
+  .displaySound{top:7px;left:7px;max-width:calc(100% - 53px);min-height:32px;padding:4px 8px;gap:5px;font-size:11px}
+}
 .dock{padding:18px 0}
 .dock button{background:#272630}
 #chatBtn{position:relative}
