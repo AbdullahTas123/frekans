@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Frekans · Sesli ve görüntülü görüşme</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=4">
-<script defer src="./app.js?v=4"></script>
+<link rel="stylesheet" href="./style.css?v=5">
+<script defer src="./app.js?v=5"></script>
 </head>
 <body>
 <header>
@@ -60,6 +60,9 @@
 <main id="room" hidden>
   <div class="roomInfo">
     <span id="connection" role="status"></span>
+    <button id="shareSettings" class="outline" aria-label="Paylaşım kalitesini değiştir" title="Paylaşım kalitesini değiştir" hidden>
+      <i data-i="SlidersHorizontal"></i><span id="streamStats">Paylaşım ayarları</span>
+    </button>
     <span><i data-i="Users"></i><strong id="count">1 / 5</strong></span>
     <button id="invite" class="outline"><i data-i="UserPlus"></i>Davet et</button>
   </div>
@@ -90,11 +93,54 @@
   </div>
   <button id="resume" class="primary" hidden>Sesi başlat</button>
 </main>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Ekran paylaşımı</h2>
+  <form id="shareForm">
+    <fieldset>
+      <legend>Çözünürlük</legend>
+      <div class="choices">
+        <label><input type="radio" name="size" value="480"><span>480p</span></label>
+        <label><input type="radio" name="size" value="720" checked><span>720p</span></label>
+        <label><input type="radio" name="size" value="1080"><span>1080p</span></label>
+        <label><input type="radio" name="size" value="1440"><span>1440p</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Kare hızı</legend>
+      <div class="choices">
+        <label><input type="radio" name="fps" value="15"><span>15 FPS</span></label>
+        <label><input type="radio" name="fps" value="30" checked><span>30 FPS</span></label>
+        <label><input type="radio" name="fps" value="60"><span>60 FPS</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Bit hızı <span>· İzleyici başına</span></legend>
+      <div class="choices">
+        <label><input type="radio" name="rateMode" value="auto" checked><span>Otomatik</span></label>
+        <label><input type="radio" name="rateMode" value="manual"><span>Manuel</span></label>
+      </div>
+      <div id="manualBox" hidden>
+        <label for="kbps">Üst sınır (Kbps)</label>
+        <input id="kbps" type="number" inputmode="numeric" min="500" max="25000" step="1" value="3000" required disabled>
+      </div>
+      <p id="rateHint"></p>
+    </fieldset>
+    <div id="uploadEstimate"><i data-i="ArrowUp"></i><span></span></div>
+    <label class="noise"><i data-i="Volume2"></i>Bilgisayar sesi<input type="checkbox" role="switch" id="withSound" checked></label>
+    <p id="soundHint"></p>
+    <section id="liveStats" hidden>
+      <h3>Canlı gönderim</h3>
+      <div id="viewerStats"></div>
+    </section>
+    <button class="primary" id="applyShare" type="submit">Ekran seç</button>
+  </form>
+</dialog>
 <dialog id="help">
   <h2>Nasıl çalışır?</h2>
   <h3>1. Odanı oluştur</h3><p>Adını yazıp yeni oda oluştur. Mikrofon ve kamera kapalı başlar. İstersen sadece dinleyebilirsin.</p>
   <h3>2. Arkadaşlarını davet et</h3><p>Davet et düğmesiyle bağlantıyı veya kodu paylaş. Bağlantıyı bilen herkes katılabilir. Odaya seninle birlikte en fazla 5 kişi girebilir.</p>
   <h3>3. Sohbete başla</h3><p>Bilgisayarda ekran simgesinden pencere, sekme veya ekranını paylaşabilirsin. Paylaşım süresince kamera görüntünün yerini ekranın alır.</p>
+  <h3>Paylaşım kalitesi</h3><p>Çözünürlük ve FPS hedeflerini paylaşmadan önce seç. Paylaşım sırasında üstteki hız göstergesine basarak ayarları değiştirebilir ve her izleyiciye giden görüntüyü inceleyebilirsin. Ekran simgesine tekrar basarsan paylaşım biter.</p>
   <h3>Video veya oyun sesi</h3><p>Video için sekmeyi, oyun için destekleniyorsa oyun penceresini seç. Tarayıcıda ses paylaşımını işaretle. Tüm ekranı sistem sesiyle paylaşırsan bildirimler ve görüşmedeki sesler de duyulabilir. Mikrofonu kapatmak ekran sesini kesmez. Ekran sesini sol üstteki düğmeden yönetebilirsin.</p>
   <h3>Bağlantı ve gizlilik</h3><p>PeerJS Cloud tarayıcıları buluşturur. WebRTC görüşmeyi şifreler. Katılımcılar birbirlerinin IP adresini görebilir. Bazı ağlarda bir TURN sunucusu veriyi aktarabilir. Bağlanamazsan farklı bir ağ dene.</p>
 </dialog>
