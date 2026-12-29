@@ -8,7 +8,7 @@
 <title>Frekans · Sesli ve görüntülü görüşme</title>
 <link rel="icon" href="./logo.svg">
 <link rel="stylesheet" href="./style.css">
-<script defer src="./app.js"></script>
+<script defer src="./app.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -84,6 +84,12 @@
   <div class="meter"><div></div></div>
   <button class="outline wide" id="checkMic">Mikrofonu test et</button>
   <label class="noise"><i data-i="AudioLines"></i>Gürültü engelleme<input type="checkbox" role="switch" id="noise2" checked></label>
+  <label for="noiseMode">Mikrofon filtresi</label>
+  <select id="noiseMode" aria-describedby="filterStatus">
+    <option value="strong">Güçlü · Rüzgâr ve fan sesi</option>
+    <option value="standard">Standart · Düşük işlemci kullanımı</option>
+  </select>
+  <p id="filterStatus" role="status" style="margin-top:8px;font-size:13px"></p>
   <div class="range"><label for="volume">Görüşme sesi</label><output for="volume"></output></div>
   <input type="range" id="volume" min="0" max="100" value="100">
   <button class="outline wide" id="checkSound"><i data-i="Volume2"></i>Hoparlörü test et</button>
