@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Frekans · Sesli ve görüntülü görüşme</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=5">
-<script defer src="./app.js?v=5"></script>
+<link rel="stylesheet" href="./style.css?v=6">
+<script defer src="./app.js?v=6"></script>
 </head>
 <body>
 <header>
@@ -149,6 +149,11 @@
   <label for="micList">Mikrofon</label><select id="micList"></select>
   <div class="range"><label for="gain">Mikrofon seviyesi</label><output for="gain"></output></div>
   <input type="range" id="gain" min="0" max="150" value="100">
+  <label class="noise">Otomatik ses dengeleme<input type="checkbox" role="switch" id="autoLevel"></label>
+  <div class="range"><label for="micBoost">Mikrofon güçlendirme</label><output for="micBoost"></output></div>
+  <input type="range" id="micBoost" min="0" max="20" value="0" aria-describedby="levelNote">
+  <p id="levelNote"></p>
+  <div class="range">Giden ses<span id="micReading">Mikrofon kapalı</span></div>
   <div class="meter"><div></div></div>
   <button class="outline wide" id="checkMic" aria-pressed="false" aria-describedby="listenNote">Mikrofonu test et</button>
   <p id="listenNote">Kendi sesini duyarsın. Yankı olmaması için kulaklık kullan.</p>

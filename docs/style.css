@@ -338,3 +338,8 @@ dialog #toast{position:sticky;transform:none;margin:auto;bottom:2px;display:bloc
   #grid[data-size="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
   #grid .avatar span{width:12vh}
 }
+
+#levelNote{margin-top:5px;font-size:13px;line-height:1.45}
+#micReading{font-size:13px;font-variant-numeric:tabular-nums}
+#micBoost:disabled{opacity:.45}
+#settings .meter{margin-top:8px}
